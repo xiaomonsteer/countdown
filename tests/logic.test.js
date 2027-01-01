@@ -3,6 +3,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 const L = require('../js/logic.js');
+const DEV = require('../js/devices.js');
 
 test('formatMs', () => {
   assert.strictEqual(L.formatMs(0), '00:00');
@@ -89,11 +90,11 @@ test('progress fraction', () => {
   assert.strictEqual(t.progress(20000), 0);
 });
 
-test('36 unique themes with valid layouts', () => {
-  assert.strictEqual(L.THEMES.length, 36);
-  assert.strictEqual(new Set(L.THEMES.map(t => t.id)).size, 36);
-  assert.strictEqual(new Set(L.THEMES.map(t => t.name)).size, 36);
-  const layouts = new Set(['ring', 'bar', 'plain', 'flip', 'blocks', 'dial']);
+test('48 unique themes with valid layouts', () => {
+  assert.strictEqual(L.THEMES.length, 48);
+  assert.strictEqual(new Set(L.THEMES.map(t => t.id)).size, 48);
+  assert.strictEqual(new Set(L.THEMES.map(t => t.name)).size, 48);
+  const layouts = new Set(['ring', 'bar', 'plain', 'flip', 'blocks', 'dial', 'device']);
   for (const t of L.THEMES) assert.ok(layouts.has(t.layout), t.id);
   // every theme has a CSS block
   const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'themes.css'), 'utf8');
@@ -119,4 +120,54 @@ test('36 unique sounds, files exist and look like mp3', () => {
 
 test('presets sane', () => {
   assert.deepStrictEqual(L.PRESETS_MIN, [1, 3, 5, 10, 15, 30, 45, 60]);
+});
+
+test('12 timer-object styles with driven mechanisms', () => {
+  const devices = L.THEMES.filter(t => t.layout === 'device');
+  assert.strictEqual(devices.length, 12);
+  for (const id of ['watch', 'hourglass', 'drip', 'pendulum'])
+    assert.ok(devices.some(t => t.id === id), 'named style ' + id);
+  assert.deepStrictEqual(DEV.IDS.slice().sort(), devices.map(t => t.id).sort());
+  for (const t of devices) {
+    const svg = DEV.build(t.id);
+    assert.ok(svg.startsWith('<svg'), t.id + ' svg');
+    assert.ok(svg.includes('data-device="' + t.id + '"'), t.id + ' tagged');
+    // mechanism parts the updater drives
+    assert.ok((svg.match(/data-role=/g) || []).length >= 2, t.id + ' has moving parts');
+    // layered detail, not a bare icon: gradients + many shapes
+    assert.ok(svg.includes('Gradient'), t.id + ' gradients');
+    assert.ok(svg.length > 4000, t.id + ' detail density: ' + svg.length);
+  }
+});
+
+test('handAngles map remaining time onto a clock face', () => {
+  assert.deepStrictEqual(L.handAngles(0), { s: 0, m: 0, h: 0 });
+  const a = L.handAngles(3723000); // 1:02:03
+  assert.strictEqual(a.s, 18);
+  assert.ok(Math.abs(a.m - 12.3) < 0.001);
+  assert.ok(Math.abs(a.h - 31.025) < 0.001);
+  assert.strictEqual(L.handAngles(300000).m, 30); // 5 minutes
+});
+
+test('MRU order: used styles run to the front', () => {
+  const ids = L.orderThemes(L.THEMES, []).map(t => t.id);
+  assert.deepStrictEqual(ids, L.THEMES.map(t => t.id)); // default catalog order
+  let mru = [];
+  mru = L.touchMru(mru, 'watch');
+  mru = L.touchMru(mru, 'neon');
+  mru = L.touchMru(mru, 'watch'); // A -> B -> A
+  assert.deepStrictEqual(mru, ['watch', 'neon']);
+  const ordered = L.orderThemes(L.THEMES, mru).map(t => t.id);
+  assert.strictEqual(ordered[0], 'watch');
+  assert.strictEqual(ordered[1], 'neon');
+  assert.strictEqual(ordered[2], 'swiss'); // unused keep catalog order
+  assert.strictEqual(ordered.length, 48);
+  assert.strictEqual(new Set(ordered).size, 48);
+  // stale/unknown ids in storage are dropped, duplicates collapse
+  const cleaned = L.orderThemes(L.THEMES, ['gone', 'ink', 'ink']).map(t => t.id);
+  assert.strictEqual(cleaned[0], 'ink');
+  assert.strictEqual(cleaned.length, 48);
+  // sessionStorage round-trip shape
+  const restored = JSON.parse(JSON.stringify(mru));
+  assert.deepStrictEqual(L.orderThemes(L.THEMES, restored).map(t => t.id).slice(0, 2), ['watch', 'neon']);
 });

@@ -8,7 +8,7 @@
   var PRESETS_MIN = [1, 3, 5, 10, 15, 30, 45, 60];
   var MAX_MS = 99 * 3600 * 1000 + 59 * 60 * 1000 + 59 * 1000;
 
-  // 36 styles. layout: ring | bar | plain | flip | blocks | dial
+  // 48 styles. layout: ring | bar | plain | flip | blocks | dial | device
   var THEMES = [
     { id: 'swiss',    name: 'Swiss',    layout: 'bar'   },
     { id: 'bauhaus',  name: 'Bauhaus',  layout: 'bar'   },
@@ -45,7 +45,20 @@
     { id: 'mint',     name: 'Mint',     layout: 'ring'  },
     { id: 'amber',    name: 'Amber',    layout: 'plain' },
     { id: 'ice',      name: 'Ice',      layout: 'ring'  },
-    { id: 'rose',     name: 'Rose',      layout: 'ring'  }
+    { id: 'rose',     name: 'Rose',      layout: 'ring'  },
+    // Timer objects — mechanism driven by remaining time (js/devices.js)
+    { id: 'watch',    name: 'Watch',     layout: 'device' },
+    { id: 'hourglass',name: 'Hourglass', layout: 'device' },
+    { id: 'drip',     name: 'Drip',      layout: 'device' },
+    { id: 'pendulum', name: 'Pendulum',  layout: 'device' },
+    { id: 'sundial',  name: 'Sundial',   layout: 'device' },
+    { id: 'candle',   name: 'Candle',    layout: 'device' },
+    { id: 'incense',  name: 'Incense',   layout: 'device' },
+    { id: 'metronome',name: 'Metronome', layout: 'device' },
+    { id: 'orrery',   name: 'Orrery',    layout: 'device' },
+    { id: 'pocket',   name: 'Pocket',    layout: 'device' },
+    { id: 'tower',    name: 'Tower',     layout: 'device' },
+    { id: 'wheel',    name: 'Wheel',     layout: 'device' }
   ];
 
   // 36 alarm sounds, self-hosted in sounds/. Credits in CREDITS.md.
@@ -171,8 +184,42 @@
     };
   }
 
+  // Clock-hand angles (deg, 0 = 12 o'clock, clockwise) for a remaining
+  // duration, so device hands sweep backwards as time runs out.
+  function handAngles(remMs) {
+    var sec = Math.max(0, remMs) / 1000;
+    return {
+      s: (sec % 60) / 60 * 360,
+      m: ((sec / 60) % 60) / 60 * 360,
+      h: ((sec / 3600) % 12) / 12 * 360
+    };
+  }
+
+  // MRU style order: recently used first (most recent at the front),
+  // never-used keep their catalog order behind. Unknown ids are dropped.
+  function orderThemes(themes, mruIds) {
+    var byId = {};
+    themes.forEach(function (t) { byId[t.id] = t; });
+    var seen = {}, out = [];
+    (mruIds || []).forEach(function (id) {
+      if (byId[id] && !seen[id]) { seen[id] = true; out.push(byId[id]); }
+    });
+    themes.forEach(function (t) { if (!seen[t.id]) out.push(t); });
+    return out;
+  }
+
+  // New MRU list with `id` moved to the front.
+  function touchMru(mruIds, id) {
+    var out = [id];
+    (mruIds || []).forEach(function (x) { if (x !== id) out.push(x); });
+    return out;
+  }
+
   return {
     PRESETS_MIN: PRESETS_MIN,
+    handAngles: handAngles,
+    orderThemes: orderThemes,
+    touchMru: touchMru,
     MAX_MS: MAX_MS,
     THEMES: THEMES,
     SOUNDS: SOUNDS,

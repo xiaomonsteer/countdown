@@ -1,0 +1,11 @@
+# Timer
+
+Countdown timer. 36 styles, 20 sounds, fullscreen.
+
+Live: https://xiaomonsteer.github.io/countdown/
+
+Keys: Space start/pause, F fullscreen, Esc exit.
+
+Sound credits: [CREDITS.md](CREDITS.md)
+
+Test: `node --test tests/logic.test.js`

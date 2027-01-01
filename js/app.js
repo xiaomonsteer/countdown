@@ -1,18 +1,28 @@
 (function () {
   'use strict';
   var L = window.CountdownLogic;
+  var DEV = window.CountdownDevices;
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), digitsEl = $('digits'), mainBtn = $('mainbtn'),
       resetBtn = $('resetbtn'), plusBtn = $('plusbtn'), fullBtn = $('fullbtn'),
       presetsEl = $('presets'), doneBox = $('donebox'), stopBtn = $('stopbtn'),
       drawer = $('drawer'), backdrop = $('backdrop'), drawerBody = $('drawerbody'),
       drawerTitle = $('drawertitle'), volWrap = $('volwrap'), volEl = $('vol'),
-      fsBar = $('fsbar'), fsPause = $('fspause'), fsExit = $('fsexit');
+      fsBar = $('fsbar'), fsPause = $('fspause'), fsExit = $('fsexit'),
+      deviceWrap = stage.querySelector('.devicewrap');
 
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem('cd.' + k); return v == null ? d : v; } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem('cd.' + k, v); } catch (e) {} }
   };
+
+  var session = {
+    get: function (k) { try { return sessionStorage.getItem('cd.' + k); } catch (e) { return null; } },
+    set: function (k, v) { try { sessionStorage.setItem('cd.' + k, v); } catch (e) {} }
+  };
+  var mru = [];
+  try { mru = JSON.parse(session.get('mru') || '[]'); if (!Array.isArray(mru)) mru = []; } catch (e) { mru = []; }
+  var reducedMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   var theme = L.THEMES.filter(function (t) { return t.id === store.get('theme', 'neon'); })[0] || L.THEMES[10];
   var sound = L.SOUNDS.filter(function (s) { return s.id === store.get('sound', 'bell'); })[0] || L.SOUNDS[0];
@@ -115,6 +125,12 @@
     document.body.classList.toggle('ending', st === 'running' && rem <= 10000 && rem > 0);
     renderDigits(L.formatMs(rem));
     renderProgress(timer.progress(now));
+    if (theme.layout === 'device' && deviceWrap.firstChild) {
+      DEV.update(deviceWrap.firstChild, {
+        p: timer.progress(now), remMs: rem, totalMs: timer.totalMs,
+        elapsedMs: timer.totalMs - rem, running: st === 'running', reduced: reducedMotion
+      });
+    }
     var sec = Math.ceil(rem / 1000);
     if (sec !== lastTitleSec || st === 'done') {
       lastTitleSec = sec;
@@ -268,6 +284,7 @@
     theme = t;
     stage.dataset.theme = t.id;
     stage.dataset.layout = t.layout;
+    deviceWrap.innerHTML = t.layout === 'device' ? DEV.build(t.id) : '';
     store.set('theme', t.id);
     lastTickLit = -1; lastBlockLit = -1;
     syncUI(performance.now());
@@ -302,19 +319,45 @@
     if (mode === 'style') {
       var grid = document.createElement('div');
       grid.className = 'stylegrid';
-      L.THEMES.forEach(function (t) {
+      L.orderThemes(L.THEMES, mru).forEach(function (t) {
         var tile = document.createElement('button');
         tile.type = 'button';
         tile.className = 'tile' + (t.id === theme.id ? ' sel' : '');
         tile.dataset.theme = t.id;
         tile.dataset.layout = t.layout;
         tile.innerHTML = '<span class="pv"><span class="fx"></span><span class="pvring"></span>' +
-          '<span class="pvbar"><i></i></span><span class="num">5:00</span></span>' +
+          '<span class="pvbar"><i></i></span><span class="pvdev"></span><span class="num">5:00</span></span>' +
           '<span class="nm">' + t.name + '</span>';
+        if (t.layout === 'device') {
+          var pv = tile.querySelector('.pvdev');
+          pv.innerHTML = DEV.build(t.id);
+          DEV.update(pv.firstChild, { p: 0.62, remMs: 187000, totalMs: 300000, elapsedMs: 113000, running: true, reduced: reducedMotion });
+        }
         tile.addEventListener('click', function () {
           applyTheme(t);
           grid.querySelectorAll('.tile').forEach(function (el) { el.classList.remove('sel'); });
           tile.classList.add('sel');
+          // MRU: used style runs to the front (sessionStorage), FLIP-animated,
+          // drawer scroll position preserved.
+          mru = L.touchMru(mru, t.id);
+          session.set('mru', JSON.stringify(mru));
+          if (grid.firstChild !== tile) {
+            var tiles = Array.prototype.slice.call(grid.children);
+            var before = tiles.map(function (el) { return el.getBoundingClientRect(); });
+            grid.insertBefore(tile, grid.firstChild);
+            tiles.forEach(function (el, i) {
+              var after = el.getBoundingClientRect();
+              var dx = before[i].left - after.left, dy = before[i].top - after.top;
+              if (!dx && !dy) return;
+              el.style.transition = 'none';
+              el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+              requestAnimationFrame(function () {
+                el.style.transition = 'transform .38s cubic-bezier(.2,.9,.25,1)';
+                el.style.transform = '';
+                setTimeout(function () { el.style.transition = ''; }, 400);
+              });
+            });
+          }
         });
         grid.appendChild(tile);
       });
@@ -338,8 +381,11 @@
     }
     drawer.hidden = false;
     backdrop.hidden = false;
-    var sel = drawerBody.querySelector('.sel');
-    if (sel) sel.scrollIntoView({ block: 'center' });
+    if (mode === 'style') drawerBody.scrollTop = 0;
+    else {
+      var sel = drawerBody.querySelector('.sel');
+      if (sel) sel.scrollIntoView({ block: 'center' });
+    }
   }
   function closeDrawer() {
     drawer.hidden = true;

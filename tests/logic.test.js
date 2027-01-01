@@ -100,10 +100,13 @@ test('36 unique themes with valid layouts', () => {
   for (const t of L.THEMES) assert.ok(css.includes(`[data-theme="${t.id}"]`), 'css for ' + t.id);
 });
 
-test('20 unique sounds, files exist and look like mp3', () => {
-  assert.strictEqual(L.SOUNDS.length, 20);
-  assert.strictEqual(new Set(L.SOUNDS.map(s => s.id)).size, 20);
-  assert.strictEqual(new Set(L.SOUNDS.map(s => s.name)).size, 20);
+test('36 unique sounds, files exist and look like mp3', () => {
+  assert.strictEqual(L.SOUNDS.length, 36);
+  assert.strictEqual(new Set(L.SOUNDS.map(s => s.id)).size, 36);
+  assert.strictEqual(new Set(L.SOUNDS.map(s => s.name)).size, 36);
+  // every sound is credited
+  const credits = fs.readFileSync(path.join(__dirname, '..', 'CREDITS.md'), 'utf8');
+  for (const s of L.SOUNDS) assert.ok(credits.includes('`' + s.file + '`'), 'credit for ' + s.id);
   for (const s of L.SOUNDS) {
     const p = path.join(__dirname, '..', s.file);
     const buf = fs.readFileSync(p);

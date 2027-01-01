@@ -405,3 +405,50 @@ body.fs .dialwrap { width: min(97cqw, 94cqh); }
   body.done #stage { animation: none; filter: brightness(1.2); }
   body.ending #digits { animation: none; }
 }
+
+/* ---------- device (timer-object) layout ---------- */
+.devicewrap {
+  position: absolute; z-index: 2; left: 50%; top: 47%;
+  width: min(94cqw, 84cqh); aspect-ratio: 1;
+  transform: translate(-50%, -50%)
+             translate3d(calc(var(--px) * 9px), calc(var(--py) * 7px), 0)
+             rotateX(calc(var(--py) * -3.6deg)) rotateY(calc(var(--px) * 4.6deg));
+  display: none; pointer-events: none; will-change: transform;
+  filter: drop-shadow(0 22px 30px rgba(0,0,0,.38));
+}
+#stage[data-layout="device"] .devicewrap { display: block; }
+.devsvg { width: 100%; height: 100%; display: block; }
+/* digits become an engraved plaque on the object's base */
+#stage[data-layout="device"] #digits {
+  position: absolute; left: 50%;
+  /* plaque sits on the object's base, wherever the square device lands */
+  bottom: calc(53% - min(47cqw, 42cqh) - 4.5cqh);
+  font-size: min(9.5cqw, 9.5cqh);
+  transform: translateX(-50%)
+             translate3d(calc(var(--px) * 12px), calc(var(--py) * 8px + var(--dy, 0px)), 0);
+  background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,0) 46%, rgba(0,0,0,.22)), var(--plaque, #2a2018);
+  color: var(--plaqueink, #f4e6c8);
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: .32em; padding: .14em .42em .18em;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 -2px 0 rgba(0,0,0,.4),
+              0 14px 30px rgba(0,0,0,.45);
+}
+#stage[data-layout="device"] #digits.long { font-size: min(7.8cqw, 8.2cqh); }
+body.fs .devicewrap { width: min(97cqw, 92cqh); top: 48%; }
+body.fs #stage[data-layout="device"] #digits { font-size: min(10cqw, 10.5cqh); bottom: calc(52% - min(48.5cqw, 46cqh) - 4.5cqh); }
+body.fs #stage[data-layout="device"] #digits.long { font-size: min(8.4cqw, 9cqh); }
+body.done #stage[data-layout="device"] #digits { opacity: 0; }
+
+/* drawer preview: miniature device */
+.tile .pv .pvdev { position: absolute; inset: 4% 6%; z-index: 1; display: none; }
+.tile[data-layout="device"] .pvdev { display: block; }
+.tile[data-layout="device"] .num {
+  position: absolute; z-index: 2; bottom: 5%; left: 50%; transform: translateX(-50%);
+  font-size: 15px; padding: 1px 9px 2px; border-radius: 99px;
+  background: var(--plaque, #2a2018); color: var(--plaqueink, #f4e6c8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 10px rgba(0,0,0,.4);
+}
+body.ending #stage[data-layout="device"] #digits { animation: breathe-dev 1s ease-in-out infinite; }
+@keyframes breathe-dev {
+  50% { transform: translateX(-50%) translate3d(calc(var(--px) * 12px), calc(var(--py) * 8px), 0) scale(1.04); }
+}

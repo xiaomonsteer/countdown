@@ -149,6 +149,25 @@ test('handAngles map remaining time onto a clock face', () => {
   assert.strictEqual(L.handAngles(300000).m, 30); // 5 minutes
 });
 
+test('default order: 12 timer objects first, then the 36 art styles', () => {
+  const first12 = L.THEMES.slice(0, 12);
+  assert.ok(first12.every(t => t.layout === 'device'));
+  assert.deepStrictEqual(first12.map(t => t.id),
+    ['watch', 'hourglass', 'drip', 'pendulum', 'sundial', 'candle',
+     'incense', 'metronome', 'orrery', 'pocket', 'tower', 'wheel']);
+  assert.ok(L.THEMES.slice(12).every(t => t.layout !== 'device'));
+  assert.strictEqual(L.THEMES[12].id, 'swiss');
+  // fresh session (no MRU) sees devices first
+  assert.deepStrictEqual(L.orderThemes(L.THEMES, []).slice(0, 12).map(t => t.id),
+    first12.map(t => t.id));
+  // existing MRU merges over the new default: used first, rest in new
+  // default order, nothing lost or duplicated
+  const merged = L.orderThemes(L.THEMES, ['neon', 'ink']).map(t => t.id);
+  assert.deepStrictEqual(merged.slice(0, 4), ['neon', 'ink', 'watch', 'hourglass']);
+  assert.strictEqual(merged.length, 48);
+  assert.strictEqual(new Set(merged).size, 48);
+});
+
 test('MRU order: used styles run to the front', () => {
   const ids = L.orderThemes(L.THEMES, []).map(t => t.id);
   assert.deepStrictEqual(ids, L.THEMES.map(t => t.id)); // default catalog order
@@ -160,7 +179,7 @@ test('MRU order: used styles run to the front', () => {
   const ordered = L.orderThemes(L.THEMES, mru).map(t => t.id);
   assert.strictEqual(ordered[0], 'watch');
   assert.strictEqual(ordered[1], 'neon');
-  assert.strictEqual(ordered[2], 'swiss'); // unused keep catalog order
+  assert.strictEqual(ordered[2], 'hourglass'); // unused keep catalog order (devices first)
   assert.strictEqual(ordered.length, 48);
   assert.strictEqual(new Set(ordered).size, 48);
   // stale/unknown ids in storage are dropped, duplicates collapse

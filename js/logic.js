@@ -9,7 +9,22 @@
   var MAX_MS = 99 * 3600 * 1000 + 59 * 60 * 1000 + 59 * 1000;
 
   // 48 styles. layout: ring | bar | plain | flip | blocks | dial | device
+  // 48 styles. layout: ring | bar | plain | flip | blocks | dial | device
+  // Default order: the 12 timer objects first, then the 36 art styles.
   var THEMES = [
+    // Timer objects — mechanism driven by remaining time (js/devices.js)
+    { id: 'watch',    name: 'Watch',     layout: 'device' },
+    { id: 'hourglass',name: 'Hourglass', layout: 'device' },
+    { id: 'drip',     name: 'Drip',      layout: 'device' },
+    { id: 'pendulum', name: 'Pendulum',  layout: 'device' },
+    { id: 'sundial',  name: 'Sundial',   layout: 'device' },
+    { id: 'candle',   name: 'Candle',    layout: 'device' },
+    { id: 'incense',  name: 'Incense',   layout: 'device' },
+    { id: 'metronome',name: 'Metronome', layout: 'device' },
+    { id: 'orrery',   name: 'Orrery',    layout: 'device' },
+    { id: 'pocket',   name: 'Pocket',    layout: 'device' },
+    { id: 'tower',    name: 'Tower',     layout: 'device' },
+    { id: 'wheel',    name: 'Wheel',     layout: 'device' },
     { id: 'swiss',    name: 'Swiss',    layout: 'bar'   },
     { id: 'bauhaus',  name: 'Bauhaus',  layout: 'bar'   },
     { id: 'deco',     name: 'Deco',     layout: 'dial'  },
@@ -46,19 +61,6 @@
     { id: 'amber',    name: 'Amber',    layout: 'plain' },
     { id: 'ice',      name: 'Ice',      layout: 'ring'  },
     { id: 'rose',     name: 'Rose',      layout: 'ring'  },
-    // Timer objects — mechanism driven by remaining time (js/devices.js)
-    { id: 'watch',    name: 'Watch',     layout: 'device' },
-    { id: 'hourglass',name: 'Hourglass', layout: 'device' },
-    { id: 'drip',     name: 'Drip',      layout: 'device' },
-    { id: 'pendulum', name: 'Pendulum',  layout: 'device' },
-    { id: 'sundial',  name: 'Sundial',   layout: 'device' },
-    { id: 'candle',   name: 'Candle',    layout: 'device' },
-    { id: 'incense',  name: 'Incense',   layout: 'device' },
-    { id: 'metronome',name: 'Metronome', layout: 'device' },
-    { id: 'orrery',   name: 'Orrery',    layout: 'device' },
-    { id: 'pocket',   name: 'Pocket',    layout: 'device' },
-    { id: 'tower',    name: 'Tower',     layout: 'device' },
-    { id: 'wheel',    name: 'Wheel',     layout: 'device' }
   ];
 
   // 36 alarm sounds, self-hosted in sounds/. Credits in CREDITS.md.

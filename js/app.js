@@ -24,7 +24,9 @@
   try { mru = JSON.parse(session.get('mru') || '[]'); if (!Array.isArray(mru)) mru = []; } catch (e) { mru = []; }
   var reducedMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  var theme = L.THEMES.filter(function (t) { return t.id === store.get('theme', 'neon'); })[0] || L.THEMES[10];
+  // First visit (nothing stored): open on Watch, the lead timer object.
+  // A stored choice always wins and is never overridden.
+  var theme = L.THEMES.filter(function (t) { return t.id === store.get('theme', 'watch'); })[0] || L.THEMES[0];
   var sound = L.SOUNDS.filter(function (s) { return s.id === store.get('sound', 'bell'); })[0] || L.SOUNDS[0];
   var volume = Math.min(1, Math.max(0, parseFloat(store.get('volume', '0.8')) || 0.8));
   var durationMs = L.clampMs(parseInt(store.get('duration', '300000'), 10) || 300000);
@@ -128,7 +130,7 @@
     if (theme.layout === 'device' && deviceWrap.firstChild) {
       DEV.update(deviceWrap.firstChild, {
         p: timer.progress(now), remMs: rem, totalMs: timer.totalMs,
-        elapsedMs: timer.totalMs - rem, running: st === 'running', reduced: reducedMotion
+        elapsedMs: timer.totalMs - rem, nowMs: now, running: st === 'running', reduced: reducedMotion
       });
     }
     var sec = Math.ceil(rem / 1000);
@@ -143,7 +145,8 @@
     var now = performance.now();
     if (timer.tick(now)) onDone();
     syncUI(now);
-    if (timer.status === 'running') raf = requestAnimationFrame(loop);
+    // Always ticking: pendulum/balance/flame stay alive at idle too.
+    raf = requestAnimationFrame(loop);
   }
   function startLoop() { cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
 
@@ -495,4 +498,5 @@
   applySound(sound, false);
   markPreset();
   syncUI(performance.now());
+  startLoop();
 })();

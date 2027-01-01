@@ -13,13 +13,17 @@
 <main id="app">
   <section id="stage" data-theme="neon" data-layout="ring" aria-label="Countdown">
     <div class="fx" aria-hidden="true"></div>
+    <div class="depth" aria-hidden="true"></div>
     <div class="dialwrap" aria-hidden="true">
       <svg class="dial" viewBox="0 0 200 200">
+        <circle class="ring-shade" cx="100" cy="100" r="92"></circle>
         <circle class="ring-track" cx="100" cy="100" r="92"></circle>
         <circle class="ring-prog" cx="100" cy="100" r="92"></circle>
+        <circle class="ring-hi" cx="100" cy="100" r="92"></circle>
         <g class="ticks"></g>
       </svg>
     </div>
+    <div class="sheen" aria-hidden="true"></div>
     <div id="digits" role="timer" aria-live="off"></div>
     <div class="barwrap" aria-hidden="true"><div class="bar"></div></div>
     <div class="blocks" aria-hidden="true"></div>

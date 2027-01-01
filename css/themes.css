@@ -1,0 +1,328 @@
+/* 36 styles. Each: palette + type + texture/fx. Vars drive stage and previews. */
+
+/* 1 Swiss — international typographic style */
+[data-theme="swiss"] { --bg:#f4f4f2; --ink:#111; --accent:#e30613; --track:#d8d8d2; --onaccent:#fff;
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif; --weight:700; --ls:-.02em; --barh:10px; }
+[data-theme="swiss"] .fx { background:
+  linear-gradient(#111,#111) left 8% top 12% / 64px 10px no-repeat; }
+
+/* 2 Bauhaus — primary geometry on cream */
+[data-theme="bauhaus"] { --bg:#efe6d4; --ink:#1a1a1a; --accent:#c73e2e; --track:#d9cdb2; --onaccent:#fff;
+  --font:Futura,"Century Gothic","Trebuchet MS",sans-serif; --weight:700; --barh:12px; }
+[data-theme="bauhaus"] .fx { background:
+  radial-gradient(circle at 90% 14%, #e9b44c 0 46px, transparent 47px),
+  radial-gradient(circle at 4% 20%, #2e5e8c 0 30px, transparent 31px),
+  linear-gradient(45deg, transparent 49.4%, #1a1a1a 49.4% 50.6%, transparent 50.6%) right 5% top 8% / 64px 64px no-repeat; }
+
+/* 3 Deco — black, gold, double rule */
+[data-theme="deco"] { --bg:#0d0d10; --ink:#e8d9ae; --accent:#c9a227; --track:rgba(201,162,39,.28); --onaccent:#111;
+  --font:Didot,"Playfair Display",Georgia,serif; --weight:600; --ls:.04em; }
+[data-theme="deco"] .fx { background:
+  radial-gradient(circle at 50% 50%, transparent 57%, rgba(201,162,39,.35) 57.3%, transparent 57.8%),
+  radial-gradient(circle at 50% 50%, transparent 63%, rgba(201,162,39,.2) 63.3%, transparent 63.8%),
+  repeating-conic-gradient(from -90deg at 50% 118%, rgba(201,162,39,.10) 0 2deg, transparent 2deg 9deg); }
+
+/* 4 Mono — black on white, nothing else */
+[data-theme="mono"] { --bg:#fff; --ink:#000; --accent:#000; --track:#e2e2e2; --onaccent:#fff;
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif; --weight:800; --ls:-.03em; }
+
+/* 5 Paper — warm stock, serif ink */
+[data-theme="paper"] { --bg:#f3ead8; --ink:#3b2f23; --accent:#a44a2a; --track:#ddd0b8; --onaccent:#fff;
+  --font:Georgia,"Times New Roman",serif; --weight:600; }
+[data-theme="paper"] .fx { background:
+  repeating-linear-gradient(0deg, rgba(120,90,50,.05) 0 1px, transparent 1px 5px),
+  radial-gradient(ellipse at 50% 42%, rgba(255,252,240,.7), transparent 65%); }
+
+/* 6 News — broadsheet columns */
+[data-theme="news"] { --bg:#f7f5ef; --ink:#161616; --accent:#161616; --track:#d5d0c2; --onaccent:#f7f5ef;
+  --font:"Playfair Display",Georgia,"Times New Roman",serif; --weight:800; --barh:5px; }
+[data-theme="news"] .fx { background:
+  linear-gradient(#161616,#161616) left 6% top 9% / 88% 3px no-repeat,
+  linear-gradient(#161616,#161616) left 6% top calc(9% + 7px) / 88% 1px no-repeat,
+  repeating-linear-gradient(90deg, transparent 0 118px, rgba(22,22,22,.10) 118px 119px); }
+
+/* 7 Blueprint — drafting grid */
+[data-theme="blueprint"] { --bg:#17406f; --ink:#ffffff; --accent:#ffd75e; --track:rgba(234,243,255,.3); --onaccent:#14355e;
+  --font:ui-monospace,"SF Mono",Menlo,Consolas,monospace; --weight:600; --ringw:4; }
+[data-theme="blueprint"] .fx { background:
+  repeating-linear-gradient(0deg, rgba(255,255,255,.13) 0 1px, transparent 1px 28px),
+  repeating-linear-gradient(90deg, rgba(255,255,255,.13) 0 1px, transparent 1px 28px),
+  repeating-linear-gradient(0deg, rgba(255,255,255,.22) 0 1px, transparent 1px 140px),
+  repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 1px, transparent 1px 140px); }
+[data-theme="blueprint"] .ring-prog { stroke-dasharray: 578.05; }
+
+/* 8 LCD — grey-green panel, dark segments */
+[data-theme="lcd"] { --bg:#9aa78c; --ink:#232b1e; --accent:#232b1e; --track:rgba(35,43,30,.25); --onaccent:#c9d4b8;
+  --font:"Courier New",ui-monospace,monospace; --weight:700; --ls:.02em;
+  --dshadow:2px 2px 0 rgba(35,43,30,.18); }
+[data-theme="lcd"] .fx { background:
+  radial-gradient(ellipse at 50% 45%, rgba(255,255,240,.35), transparent 70%),
+  repeating-linear-gradient(0deg, rgba(35,43,30,.05) 0 2px, transparent 2px 4px); }
+
+/* 9 CRT — phosphor green, scanlines */
+[data-theme="crt"] { --bg:#04140a; --ink:#5dff8f; --accent:#5dff8f; --track:rgba(93,255,143,.25); --onaccent:#04140a;
+  --font:"Courier New",ui-monospace,monospace; --weight:700;
+  --dshadow:0 0 6px rgba(93,255,143,.8), 0 0 26px rgba(93,255,143,.45); }
+[data-theme="crt"] .fx { background:
+  repeating-linear-gradient(0deg, rgba(0,0,0,.35) 0 2px, transparent 2px 4px),
+  radial-gradient(ellipse at 50% 50%, rgba(93,255,143,.10), transparent 62%),
+  radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(0,0,0,.55) 100%); }
+
+/* 10 Terminal — amber-free green on black, prompt block */
+[data-theme="terminal"] { --bg:#0a0a0a; --ink:#33ff66; --accent:#33ff66; --track:rgba(51,255,102,.22); --onaccent:#0a0a0a;
+  --font:ui-monospace,"SF Mono",Menlo,Consolas,monospace; --weight:600; --ls:.01em; }
+[data-theme="terminal"] .fx { background:
+  linear-gradient(#33ff66,#33ff66) left 7% bottom 16% / 14px 26px no-repeat; }
+
+/* 11 Neon — pink tube on night wall */
+[data-theme="neon"] { --bg:#0b0b18; --ink:#ffe6f7; --accent:#ff2e9a; --track:rgba(255,255,255,.14); --onaccent:#fff;
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif; --weight:200; --ls:.03em; --ringw:6;
+  --dshadow:0 0 8px rgba(255,46,154,.9), 0 0 34px rgba(255,46,154,.55), 0 0 70px rgba(80,200,255,.35);
+  --ringfilter:drop-shadow(0 0 6px rgba(255,46,154,.9)) drop-shadow(0 0 18px rgba(255,46,154,.5)); }
+[data-theme="neon"] .fx { background:
+  radial-gradient(ellipse at 50% 110%, rgba(255,46,154,.20), transparent 60%),
+  radial-gradient(ellipse at 85% -10%, rgba(80,200,255,.16), transparent 55%); }
+
+/* 12 Cyber — navy, cyan/magenta, cut corners */
+[data-theme="cyber"] { --bg:#070d1f; --ink:#d9fbff; --accent:#00e5ff; --track:rgba(0,229,255,.18); --onaccent:#04222b;
+  --font:ui-monospace,"SF Mono",Menlo,Consolas,monospace; --weight:700; --barh:12px;
+  --dshadow:3px 0 0 rgba(255,0,128,.55), -3px 0 0 rgba(0,229,255,.55); }
+[data-theme="cyber"] .fx { background:
+  repeating-linear-gradient(115deg, rgba(0,229,255,.05) 0 2px, transparent 2px 26px),
+  linear-gradient(90deg, #ff0080, #ff0080) left 6% top 10% / 54px 5px no-repeat,
+  linear-gradient(90deg, #00e5ff, #00e5ff) right 6% bottom 10% / 54px 5px no-repeat; }
+[data-theme="cyber"] .barwrap { border-radius: 2px; }
+[data-theme="cyber"] .bar { border-radius: 2px; background: repeating-linear-gradient(90deg,#00e5ff 0 26px, transparent 26px 32px); }
+
+/* 13 Vapor — pastel dusk, striped sun */
+[data-theme="vapor"] { --bg:#2a1a4a; --ink:#ffe9fb; --accent:#ff71ce; --track:rgba(255,255,255,.2); --onaccent:#2a1a4a;
+  --font:Futura,"Century Gothic",sans-serif; --weight:700; --ls:.05em;
+  --dshadow:0 3px 0 rgba(1,205,254,.65), 0 6px 24px rgba(255,113,206,.5); }
+[data-theme="vapor"] .fx { background:
+  linear-gradient(180deg, #2a1a4a 0%, #5b2a86 52%, #b967ff 78%, #ff71ce 130%),
+  repeating-linear-gradient(0deg, transparent 0 34px, rgba(255,255,255,.14) 34px 35px);
+  background-blend-mode: normal; }
+[data-theme="vapor"] .fx::after { content:""; position:absolute; left:50%; top:16%; width:min(46vmin,420px); aspect-ratio:1;
+  transform:translateX(-50%); border-radius:50%;
+  background:linear-gradient(180deg,#ffd319,#ff2975 70%);
+  -webkit-mask:repeating-linear-gradient(0deg,#000 0 26px,transparent 26px 30px);
+          mask:repeating-linear-gradient(0deg,#000 0 26px,transparent 26px 30px);
+  opacity:.55; }
+
+/* 14 Pixel — 8-bit blocks */
+[data-theme="pixel"] { --bg:#14141f; --ink:#f4f4f4; --accent:#ffd23f; --track:#2c2c3d; --onaccent:#14141f;
+  --font:"Courier New",ui-monospace,monospace; --weight:700; --ls:.04em;
+  --dshadow:4px 4px 0 #3a86ff; }
+[data-theme="pixel"] .fx { background:
+  radial-gradient(circle, rgba(255,255,255,.16) 1.5px, transparent 1.6px) 0 0 / 34px 34px; }
+[data-theme="pixel"] .blocks i { height: 18px; }
+
+/* 15 Flip — split-flap cards */
+[data-theme="flip"] { --bg:#232327; --ink:#f5f2ea; --accent:#e8b13a; --track:#3a3a40; --onaccent:#232327;
+  --card:#333338; --font:"Helvetica Neue",Helvetica,Arial,sans-serif; --weight:700; }
+[data-theme="flip"] .fx { background: radial-gradient(ellipse at 50% 38%, rgba(255,255,255,.09), transparent 62%); }
+
+/* 16 Glass — frosted panel over colour fields */
+[data-theme="glass"] { --bg:#7a8fc7; --ink:#fff; --accent:#fff; --track:rgba(255,255,255,.35); --onaccent:#3a4a7a;
+  --font:-apple-system,"Segoe UI",Roboto,sans-serif; --weight:200; --ls:.02em; --ringw:7;
+  --dshadow:0 2px 18px rgba(30,40,90,.35); }
+[data-theme="glass"] .fx { background:
+  radial-gradient(circle at 18% 22%, rgba(255,170,200,.85), transparent 46%),
+  radial-gradient(circle at 84% 78%, rgba(120,220,255,.85), transparent 48%),
+  radial-gradient(circle at 78% 14%, rgba(170,150,255,.8), transparent 44%),
+  linear-gradient(140deg,#8ea6dd,#5f74b8); }
+#stage[data-theme="glass"] #digits {
+  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.45);
+  border-radius: .35em; padding: .12em .28em; backdrop-filter: blur(14px);
+}
+
+/* 17 Soft — neumorphism */
+[data-theme="soft"] { --bg:#e3e7ee; --ink:#4a5568; --accent:#6c8cff; --track:#ccd3df; --onaccent:#fff;
+  --font:-apple-system,"Segoe UI",Roboto,sans-serif; --weight:600; --ringw:12; }
+[data-theme="soft"] .fx { background: radial-gradient(ellipse at 50% 42%, #eef1f6, transparent 70%); }
+#stage[data-theme="soft"] .dialwrap { border-radius:50%;
+  box-shadow: 18px 18px 36px rgba(163,177,198,.55), -18px -18px 36px rgba(255,255,255,.9); }
+
+/* 18 Clay — matte pastel, chunky round */
+[data-theme="clay"] { --bg:#f6e3d3; --ink:#7a4a35; --accent:#e07856; --track:#ecd2bd; --onaccent:#fff;
+  --font:"Trebuchet MS","Segoe UI",sans-serif; --weight:800; --barh:16px; }
+[data-theme="clay"] .fx { background:
+  radial-gradient(circle at 12% 18%, rgba(224,120,86,.30) 0 46px, transparent 47px),
+  radial-gradient(circle at 90% 84%, rgba(120,170,140,.35) 0 60px, transparent 61px),
+  radial-gradient(circle at 86% 12%, rgba(240,200,110,.45) 0 30px, transparent 31px); }
+
+/* 19 Ink — rice paper, one red seal */
+[data-theme="ink"] { --bg:#f6f1e6; --ink:#1c1a17; --accent:#b03a2e; --track:#ddd3bd; --onaccent:#f6f1e6;
+  --font:"Songti SC","STSong",Georgia,serif; --weight:700; --ls:.06em; }
+[data-theme="ink"] .fx { background:
+  radial-gradient(ellipse at 78% 78%, rgba(28,26,23,.10), transparent 42%),
+  linear-gradient(#b03a2e,#b03a2e) right 9% bottom 14% / 34px 34px no-repeat;
+  border-radius: 4px; }
+
+/* 20 Sakura — pale pink, falling petals */
+[data-theme="sakura"] { --bg:#fdf0f2; --ink:#7a3b4d; --accent:#e56b8c; --track:#f3d3da; --onaccent:#fff;
+  --font:"Hiragino Mincho ProN","Songti SC",Georgia,serif; --weight:600; --ringw:5; }
+[data-theme="sakura"] .fx { background:
+  radial-gradient(ellipse at 50% 115%, rgba(229,107,140,.22), transparent 60%); }
+[data-theme="sakura"] .fx::before, [data-theme="sakura"] .fx::after {
+  content:""; position:absolute; inset:-10% 0;
+  background:
+    radial-gradient(ellipse 10px 6px at 12% 20%, rgba(240,150,175,.8) 60%, transparent 61%),
+    radial-gradient(ellipse 8px 5px at 34% 64%, rgba(240,150,175,.7) 60%, transparent 61%),
+    radial-gradient(ellipse 11px 6px at 58% 30%, rgba(244,170,192,.8) 60%, transparent 61%),
+    radial-gradient(ellipse 8px 5px at 76% 72%, rgba(240,150,175,.65) 60%, transparent 61%),
+    radial-gradient(ellipse 9px 5px at 90% 18%, rgba(244,170,192,.75) 60%, transparent 61%),
+    radial-gradient(ellipse 7px 4px at 46% 86%, rgba(240,150,175,.6) 60%, transparent 61%);
+  animation: petals 14s linear infinite;
+}
+[data-theme="sakura"] .fx::after { animation-delay: -7s; opacity: .7; }
+@keyframes petals { from { transform: translateY(-6%) rotate(0deg); } to { transform: translateY(10%) rotate(3deg); } }
+
+/* 21 Zen — sand and stone, hairline ring */
+[data-theme="zen"] { --bg:#e9e2d4; --ink:#4c463c; --accent:#8a7d63; --track:rgba(76,70,60,.22); --onaccent:#f4efe3;
+  --font:"Hiragino Mincho ProN",Georgia,serif; --weight:400; --ls:.08em; }
+[data-theme="zen"] .fx { background:
+  repeating-radial-gradient(circle at 50% 50%, transparent 0 46px, rgba(138,125,99,.13) 46px 47px); }
+
+/* 22 Ocean — layered blue, wave lines */
+[data-theme="ocean"] { --bg:#0a3d62; --ink:#eaf7ff; --accent:#3fd0c9; --track:rgba(234,247,255,.22); --onaccent:#06304d;
+  --font:-apple-system,"Segoe UI",Roboto,sans-serif; --weight:300; --ls:.03em; --ringw:6; }
+[data-theme="ocean"] .fx { background:
+  radial-gradient(ellipse 120% 55% at 50% 118%, rgba(63,208,201,.35), transparent 62%),
+  radial-gradient(ellipse 90% 45% at 20% 122%, rgba(20,110,180,.55), transparent 65%),
+  linear-gradient(180deg,#0d4a75,#082f4d); }
+
+/* 23 Deep — abyss, faint motes */
+[data-theme="deep"] { --bg:#02141c; --ink:#cfeef5; --accent:#2ee6a8; --track:rgba(207,238,245,.16); --onaccent:#02141c;
+  --font:-apple-system,"Segoe UI",Roboto,sans-serif; --weight:200; --ls:.04em; --ringw:5;
+  --dshadow:0 0 24px rgba(46,230,168,.35); }
+[data-theme="deep"] .fx { background:
+  radial-gradient(circle, rgba(160,230,255,.5) 1px, transparent 1.6px) 12px 30px / 130px 170px,
+  radial-gradient(circle, rgba(160,230,255,.35) 1px, transparent 1.6px) 70px 90px / 190px 230px,
+  radial-gradient(ellipse at 50% -20%, rgba(30,140,170,.35), transparent 55%); }
+
+/* 24 Lava — black rock, ember seams */
+[data-theme="lava"] { --bg:#140b09; --ink:#ffe3d3; --accent:#ff5a1f; --track:rgba(255,120,60,.22); --onaccent:#fff;
+  --font:"Arial Black",Arial,sans-serif; --weight:900; --barh:12px;
+  --dshadow:0 0 22px rgba(255,90,31,.55); }
+[data-theme="lava"] .fx { background:
+  radial-gradient(ellipse 90% 50% at 50% 122%, rgba(255,90,31,.5), transparent 60%),
+  radial-gradient(ellipse 40% 26% at 14% 108%, rgba(255,160,40,.35), transparent 65%),
+  radial-gradient(circle, rgba(255,150,70,.55) 1.2px, transparent 1.8px) 30px 60px / 150px 190px; }
+
+/* 25 Forest — deep green, soft light */
+[data-theme="forest"] { --bg:#14261a; --ink:#e6f2df; --accent:#9ccc65; --track:rgba(230,242,223,.2); --onaccent:#14261a;
+  --font:Georgia,"Times New Roman",serif; --weight:600; --ringw:6; }
+[data-theme="forest"] .fx { background:
+  radial-gradient(ellipse at 22% -10%, rgba(190,230,150,.28), transparent 52%),
+  radial-gradient(ellipse at 88% 112%, rgba(40,90,50,.6), transparent 58%),
+  linear-gradient(180deg,#18301f,#0f2013); }
+
+/* 26 Desert — sand, low sun */
+[data-theme="desert"] { --bg:#e8c39a; --ink:#5d3a1e; --accent:#c1440e; --track:rgba(93,58,30,.25); --onaccent:#fff2e2;
+  --font:Futura,"Century Gothic",sans-serif; --weight:600; --ls:.03em; }
+[data-theme="desert"] .fx { background:
+  radial-gradient(circle at 50% 30%, rgba(255,214,150,.95) 0 11vmin, rgba(255,180,100,.45) 11.5vmin, transparent 20vmin),
+  radial-gradient(ellipse 130% 46% at 50% 128%, rgba(193,110,50,.55), transparent 62%),
+  linear-gradient(180deg,#f0d0a4,#e2b07e); }
+
+/* 27 Aurora — night sky, moving bands */
+[data-theme="aurora"] { --bg:#050d1a; --ink:#eaf6ff; --accent:#4dffb8; --track:rgba(234,246,255,.18); --onaccent:#04240f;
+  --font:-apple-system,"Segoe UI",Roboto,sans-serif; --weight:200; --ls:.04em; --ringw:5; }
+[data-theme="aurora"] .fx { background:
+  radial-gradient(circle, rgba(255,255,255,.8) 1px, transparent 1.5px) 20px 40px / 170px 150px,
+  radial-gradient(circle, rgba(255,255,255,.5) 1px, transparent 1.5px) 90px 110px / 240px 200px; }
+[data-theme="aurora"] .fx::before { content:""; position:absolute; inset:-20% -10%;
+  background:
+    radial-gradient(ellipse 70% 34% at 30% 18%, rgba(77,255,184,.34), transparent 65%),
+    radial-gradient(ellipse 60% 30% at 74% 10%, rgba(90,160,255,.30), transparent 65%),
+    radial-gradient(ellipse 50% 26% at 55% 30%, rgba(190,110,255,.22), transparent 65%);
+  filter: blur(18px); animation: aurora 11s ease-in-out infinite alternate; }
+@keyframes aurora { from { transform: translateX(-3%) skewX(-4deg); } to { transform: translateX(3%) skewX(4deg); } }
+
+/* 28 Space — starfield, hairline dial */
+[data-theme="space"] { --bg:#030308; --ink:#f2f4ff; --accent:#8ab4ff; --track:rgba(242,244,255,.25); --onaccent:#030308;
+  --font:ui-monospace,"SF Mono",Menlo,monospace; --weight:300; --ls:.1em; }
+[data-theme="space"] .fx { background:
+  radial-gradient(circle, #fff 1px, transparent 1.5px) 14px 26px / 150px 170px,
+  radial-gradient(circle, rgba(255,255,255,.65) 1px, transparent 1.5px) 80px 90px / 210px 190px,
+  radial-gradient(circle, rgba(170,200,255,.8) 1.4px, transparent 2px) 150px 40px / 320px 280px,
+  radial-gradient(ellipse at 82% 88%, rgba(90,110,220,.20), transparent 50%); }
+
+/* 29 Sunset — warm gradient, giant digits */
+[data-theme="sunset"] { --bg:#3a1c4d; --ink:#fff3e0; --accent:#ffb340; --track:rgba(255,243,224,.28); --onaccent:#4d2400;
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif; --weight:800; --ls:-.01em;
+  --dshadow:0 6px 34px rgba(60,10,40,.45); }
+[data-theme="sunset"] .fx { background:
+  radial-gradient(circle at 50% 96%, rgba(255,190,80,.95) 0 15vmin, rgba(255,120,70,.5) 15.5vmin, transparent 30vmin),
+  linear-gradient(180deg,#2c1445 0%,#7a2a5e 46%,#d1543c 78%,#f08a3c 115%); }
+
+/* 30 Candy — pink/mint, round and bold */
+[data-theme="candy"] { --bg:#fff0f6; --ink:#a4135c; --accent:#ff5d8f; --track:#ffd3e4; --onaccent:#fff;
+  --font:"Trebuchet MS","Segoe UI",sans-serif; --weight:800; --barh:16px; }
+[data-theme="candy"] .fx { background:
+  radial-gradient(circle, rgba(255,93,143,.20) 7px, transparent 8px) 0 0 / 72px 72px,
+  radial-gradient(circle, rgba(90,220,200,.22) 5px, transparent 6px) 36px 36px / 72px 72px; }
+
+/* 31 Memphis — confetti geometry on white */
+[data-theme="memphis"] { --bg:#faf7f0; --ink:#222; --accent:#ff5a5f; --track:#e6dfd0; --onaccent:#fff;
+  --font:Futura,"Century Gothic",sans-serif; --weight:800; --barh:12px; }
+[data-theme="memphis"] .fx { background:
+  radial-gradient(circle at 10% 16%, #ffd23f 0 22px, transparent 23px),
+  radial-gradient(circle at 92% 80%, transparent 0 26px, #2ec4b6 27px 34px, transparent 35px),
+  linear-gradient(45deg, #6c8cff, #6c8cff) right 8% top 12% / 30px 30px no-repeat,
+  repeating-linear-gradient(90deg, #222 0 8px, transparent 8px 16px) left 7% bottom 12% / 96px 8px no-repeat,
+  radial-gradient(circle, rgba(34,34,34,.5) 2.5px, transparent 3px) 60px 40px / 120px 120px; }
+
+/* 32 Royal — deep purple, gold serif */
+[data-theme="royal"] { --bg:#221236; --ink:#f3e6c8; --accent:#d4af37; --track:rgba(212,175,55,.3); --onaccent:#221236;
+  --font:Didot,"Playfair Display",Georgia,serif; --weight:600; --ls:.03em; --ringw:4; }
+[data-theme="royal"] .fx { background:
+  radial-gradient(ellipse at 50% 40%, rgba(120,80,200,.30), transparent 62%),
+  radial-gradient(circle at 50% 50%, transparent 60%, rgba(212,175,55,.25) 60.3%, transparent 60.8%); }
+
+/* 33 Mint — fresh, airy */
+[data-theme="mint"] { --bg:#e9fbf3; --ink:#0d5c46; --accent:#12b886; --track:#c4ecd9; --onaccent:#fff;
+  --font:-apple-system,"Segoe UI",Roboto,sans-serif; --weight:700; --ringw:9; }
+[data-theme="mint"] .fx { background:
+  radial-gradient(circle at 88% 12%, rgba(18,184,134,.16) 0 70px, transparent 71px),
+  radial-gradient(circle at 6% 90%, rgba(18,184,134,.12) 0 50px, transparent 51px); }
+
+/* 34 Amber — night lamp glow */
+[data-theme="amber"] { --bg:#171008; --ink:#ffcf87; --accent:#ff9f1c; --track:rgba(255,207,135,.22); --onaccent:#2a1800;
+  --font:ui-monospace,"SF Mono",Menlo,monospace; --weight:600;
+  --dshadow:0 0 10px rgba(255,159,28,.65), 0 0 38px rgba(255,159,28,.35); }
+[data-theme="amber"] .fx { background:
+  radial-gradient(ellipse at 50% 46%, rgba(255,159,28,.16), transparent 58%); }
+
+/* 35 Ice — frost pale blue */
+[data-theme="ice"] { --bg:#eaf4fb; --ink:#1d4e6b; --accent:#38a3d1; --track:#cbe4f2; --onaccent:#fff;
+  --font:-apple-system,"Segoe UI",Roboto,sans-serif; --weight:200; --ls:.03em; --ringw:6; }
+[data-theme="ice"] .fx { background:
+  linear-gradient(160deg, rgba(255,255,255,.75), transparent 45%),
+  radial-gradient(circle at 84% 84%, rgba(120,200,240,.30) 0 90px, transparent 91px),
+  radial-gradient(circle at 10% 12%, rgba(160,220,250,.35) 0 60px, transparent 61px); }
+
+/* 36 Rose — burgundy, rose gold */
+[data-theme="rose"] { --bg:#2b0f16; --ink:#f7dde2; --accent:#e8a2b0; --track:rgba(232,162,176,.28); --onaccent:#2b0f16;
+  --font:Didot,"Playfair Display",Georgia,serif; --weight:500; --ls:.04em; --ringw:4;
+  --dshadow:0 2px 22px rgba(232,162,176,.30); }
+[data-theme="rose"] .fx { background:
+  radial-gradient(ellipse at 50% 112%, rgba(180,60,90,.38), transparent 60%),
+  radial-gradient(ellipse at 12% -8%, rgba(232,162,176,.16), transparent 50%); }
+
+/* preview tiles: shrink fixed-size fx shapes */
+.tile[data-theme="ink"] .fx { background-size: auto, 16px 16px; }
+.tile[data-theme="swiss"] .fx { background-size: 34px 6px; }
+.tile[data-theme="terminal"] .fx { background-size: 8px 15px; }
+.tile[data-theme="bauhaus"] .fx { background:
+  radial-gradient(circle at 90% 14%, #e9b44c 0 24px, transparent 25px),
+  radial-gradient(circle at 4% 20%, #2e5e8c 0 16px, transparent 17px); }
+.tile[data-theme="memphis"] .fx { background:
+  radial-gradient(circle at 10% 16%, #ffd23f 0 13px, transparent 14px),
+  radial-gradient(circle at 92% 80%, transparent 0 14px, #2ec4b6 15px 19px, transparent 20px),
+  linear-gradient(45deg, #6c8cff, #6c8cff) right 8% top 12% / 16px 16px no-repeat; }
+.tile[data-theme="cyber"] .fx { background:
+  repeating-linear-gradient(115deg, rgba(0,229,255,.05) 0 2px, transparent 2px 26px),
+  linear-gradient(90deg, #ff0080, #ff0080) left 6% top 10% / 30px 4px no-repeat,
+  linear-gradient(90deg, #00e5ff, #00e5ff) right 6% bottom 10% / 30px 4px no-repeat; }

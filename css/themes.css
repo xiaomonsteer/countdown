@@ -497,7 +497,7 @@ body.fs #stage[data-theme="lcd"] #digits.long { font-size: min(17.5cqw, 50cqh); 
   --plaque:#4a2e12; --plaqueink:#ffe9c4; --font:Georgia,serif; --weight:600;
   --vig:.42; --sheen:.04; --toplight:.06; }
 [data-theme="candle"] .fx { background:
-  radial-gradient(ellipse at 50% 44%, rgba(255,160,60,.17), transparent 58%); }
+  radial-gradient(ellipse at 50% 44%, rgba(255,160,60,.15), rgba(255,150,50,.05) 42%, transparent 72%); }
 [data-theme="incense"] { --bg:#201a16; --ink:#f0e4d2; --accent:#ff8a2a; --track:rgba(240,228,210,.25); --onaccent:#fff;
   --plaque:#3d5444; --plaqueink:#e6f2e2; --font:Georgia,serif; --weight:600;
   --vig:.36; --sheen:.05; --toplight:.12; }

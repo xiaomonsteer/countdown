@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timer</title>
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%23e33' stroke-width='10'/%3E%3Cpath d='M50 28v24l16 10' fill='none' stroke='%23333' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+<main id="app">
+  <section id="stage" data-theme="neon" data-layout="ring" aria-label="Countdown">
+    <div class="fx" aria-hidden="true"></div>
+    <div class="dialwrap" aria-hidden="true">
+      <svg class="dial" viewBox="0 0 200 200">
+        <circle class="ring-track" cx="100" cy="100" r="92"></circle>
+        <circle class="ring-prog" cx="100" cy="100" r="92"></circle>
+        <g class="ticks"></g>
+      </svg>
+    </div>
+    <div id="digits" role="timer" aria-live="off"></div>
+    <div class="barwrap" aria-hidden="true"><div class="bar"></div></div>
+    <div class="blocks" aria-hidden="true"></div>
+    <div id="donebox" hidden>
+      <div class="donetext">TIME&nbsp;UP</div>
+      <button id="stopbtn" type="button">Stop</button>
+    </div>
+  </section>
+
+  <div id="chrome">
+    <nav id="presets" aria-label="Presets"></nav>
+    <div id="custom">
+      <label><input id="in-h" type="number" inputmode="numeric" min="0" max="99" value="0"><span>h</span></label>
+      <label><input id="in-m" type="number" inputmode="numeric" min="0" max="59" value="5"><span>m</span></label>
+      <label><input id="in-s" type="number" inputmode="numeric" min="0" max="59" value="0"><span>s</span></label>
+      <button id="setbtn" type="button">Set</button>
+    </div>
+    <div id="controls">
+      <button id="resetbtn" type="button">Reset</button>
+      <button id="mainbtn" type="button">Start</button>
+      <button id="plusbtn" type="button">+1m</button>
+      <button id="fullbtn" type="button">Full</button>
+    </div>
+    <div id="pickers">
+      <button id="stylebtn" type="button">Style</button>
+      <button id="soundbtn" type="button">Sound</button>
+      <a id="credits" href="https://github.com/xiaomonsteer/countdown/blob/main/CREDITS.md" target="_blank" rel="noopener">Credits</a>
+    </div>
+  </div>
+
+  <div id="fsbar" hidden>
+    <button id="fspause" type="button">Pause</button>
+    <button id="fsexit" type="button">Exit</button>
+  </div>
+
+  <div id="backdrop" hidden></div>
+  <section id="drawer" hidden aria-label="Picker">
+    <header>
+      <span id="drawertitle">Style</span>
+      <label id="volwrap" hidden>Vol <input id="vol" type="range" min="0" max="100" value="80"></label>
+      <button id="drawerclose" type="button">Done</button>
+    </header>
+    <div id="drawerbody"></div>
+  </section>
+</main>
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

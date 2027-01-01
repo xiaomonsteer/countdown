@@ -48,7 +48,7 @@
     { id: 'rose',     name: 'Rose',      layout: 'ring'  }
   ];
 
-  // 20 alarm sounds, self-hosted in sounds/. Credits in CREDITS.md.
+  // 36 alarm sounds, self-hosted in sounds/. Credits in CREDITS.md.
   var SOUNDS = [
     { id: 'bell',    name: 'Bell'    },
     { id: 'gong',    name: 'Gong'    },
@@ -69,7 +69,23 @@
     { id: 'whistle', name: 'Whistle' },
     { id: 'bugle',   name: 'Bugle'   },
     { id: 'drum',    name: 'Drum'    },
-    { id: 'piano',   name: 'Piano'   }
+    { id: 'piano',   name: 'Piano'   },
+    { id: 'laugh',   name: 'Laugh'   },
+    { id: 'evil',    name: 'Evil'    },
+    { id: 'timesup', name: "Time's Up" },
+    { id: 'cheer',   name: 'Cheer'   },
+    { id: 'scream',  name: 'Scream'  },
+    { id: 'wow',     name: 'Wow'     },
+    { id: 'yawn',    name: 'Yawn'    },
+    { id: 'cough',   name: 'Cough'   },
+    { id: 'sneeze',  name: 'Sneeze'  },
+    { id: 'clap',    name: 'Clap'    },
+    { id: 'boom',    name: 'Boom'    },
+    { id: 'knife',   name: 'Knife'   },
+    { id: 'siren',   name: 'Siren'   },
+    { id: 'alarm',   name: 'Alarm'   },
+    { id: 'cat',     name: 'Cat'     },
+    { id: 'dog',     name: 'Dog'     }
   ].map(function (s) { s.file = 'sounds/' + s.id + '.mp3'; return s; });
 
   function clampMs(ms) {

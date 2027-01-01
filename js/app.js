@@ -412,6 +412,38 @@
     }
   });
 
+  /* ---------- 3D tilt parallax ---------- */
+  // Pointer (mouse/pen) drives --px/--py on the stage; CSS layers drift at
+  // different rates. Gyro joins in only where it fires without a permission
+  // prompt (never ask). Reduced motion: no tilt at all.
+  (function tilt() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var tx = 0, ty = 0, cx = 0, cy = 0, rafT = 0;
+    function step() {
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      if (Math.abs(tx - cx) < 0.001 && Math.abs(ty - cy) < 0.001) { cx = tx; cy = ty; }
+      stage.style.setProperty('--px', cx.toFixed(4));
+      stage.style.setProperty('--py', cy.toFixed(4));
+      rafT = (cx !== tx || cy !== ty) ? requestAnimationFrame(step) : 0;
+    }
+    function kick() { if (!rafT) rafT = requestAnimationFrame(step); }
+    stage.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var r = stage.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      kick();
+    });
+    stage.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
+    window.addEventListener('deviceorientation', function (e) {
+      if (e.gamma == null || e.beta == null) return;
+      tx = Math.max(-1, Math.min(1, e.gamma / 28));
+      ty = Math.max(-1, Math.min(1, (e.beta - 42) / 28));
+      kick();
+    });
+  })();
+
   /* ---------- init ---------- */
   applyTheme(theme);
   applySound(sound, false);

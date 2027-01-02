@@ -190,3 +190,66 @@ test('MRU order: used styles run to the front', () => {
   const restored = JSON.parse(JSON.stringify(mru));
   assert.deepStrictEqual(L.orderThemes(L.THEMES, restored).map(t => t.id).slice(0, 2), ['watch', 'neon']);
 });
+
+test('categories: every style in exactly one, counts add up to 48', () => {
+  assert.deepStrictEqual(L.CATEGORIES.map(c => c.id),
+    ['all', 'recent', 'instruments', 'minimal', 'retro', 'nature', 'art']);
+  assert.deepStrictEqual(L.CATEGORIES.map(c => c.name),
+    ['All', 'Recent', 'Instruments', 'Minimal', 'Retro', 'Nature', 'Art']);
+  const real = ['instruments', 'minimal', 'retro', 'nature', 'art'];
+  for (const t of L.THEMES) assert.ok(real.includes(t.cat), t.id + ' cat ' + t.cat);
+  const counts = L.categoryCounts(L.THEMES, []);
+  assert.deepStrictEqual(counts,
+    { all: 48, recent: 0, instruments: 12, minimal: 7, retro: 10, nature: 10, art: 9 });
+  assert.strictEqual(real.reduce((n, c) => n + counts[c], 0), 48);
+  // no style in two categories, none missing
+  const seen = real.flatMap(c => L.themesInCategory(L.THEMES, [], c).map(t => t.id));
+  assert.strictEqual(seen.length, 48);
+  assert.strictEqual(new Set(seen).size, 48);
+  assert.deepStrictEqual(seen.slice().sort(), L.THEMES.map(t => t.id).sort());
+  // exact membership spot checks
+  const names = c => L.themesInCategory(L.THEMES, [], c).map(t => t.name);
+  assert.deepStrictEqual(names('instruments'),
+    ['Watch', 'Hourglass', 'Drip', 'Pendulum', 'Sundial', 'Candle',
+     'Incense', 'Metronome', 'Orrery', 'Pocket', 'Tower', 'Wheel']);
+  assert.deepStrictEqual(names('minimal').sort(),
+    ['Glass', 'Ice', 'Mint', 'Mono', 'Paper', 'Soft', 'Swiss']);
+  assert.deepStrictEqual(names('retro').sort(),
+    ['Blueprint', 'CRT', 'Deco', 'Flip', 'LCD', 'Memphis', 'News', 'Pixel', 'Terminal', 'Vapor']);
+  assert.deepStrictEqual(names('nature').sort(),
+    ['Aurora', 'Deep', 'Desert', 'Forest', 'Lava', 'Ocean', 'Sakura', 'Space', 'Sunset', 'Zen']);
+  assert.deepStrictEqual(names('art').sort(),
+    ['Amber', 'Bauhaus', 'Clay', 'Candy', 'Cyber', 'Ink', 'Neon', 'Rose', 'Royal'].sort());
+});
+
+test('category filtering keeps MRU first inside the category', () => {
+  // All = existing order: MRU first, devices lead the rest
+  const all = L.themesInCategory(L.THEMES, ['neon', 'ink'], 'all').map(t => t.id);
+  assert.deepStrictEqual(all.slice(0, 4), ['neon', 'ink', 'watch', 'hourglass']);
+  assert.strictEqual(all.length, 48);
+  // inside Art, used ones lead, unused keep default order
+  const art = L.themesInCategory(L.THEMES, ['rose', 'watch', 'neon'], 'art').map(t => t.id);
+  assert.deepStrictEqual(art.slice(0, 3), ['rose', 'neon', 'bauhaus']);
+  assert.ok(art.every(id => L.THEMES.find(t => t.id === id).cat === 'art'));
+  // unknown category falls back to All
+  assert.strictEqual(L.normalizeCategory('nope'), 'all');
+  assert.strictEqual(L.normalizeCategory(undefined), 'all');
+  assert.strictEqual(L.normalizeCategory('retro'), 'retro');
+  assert.strictEqual(L.themesInCategory(L.THEMES, [], 'nope').length, 48);
+});
+
+test('Recent: session MRU only, empty when nothing used', () => {
+  assert.deepStrictEqual(L.themesInCategory(L.THEMES, [], 'recent'), []);
+  let mru = [];
+  mru = L.touchMru(mru, 'ink');
+  mru = L.touchMru(mru, 'watch');
+  mru = L.touchMru(mru, 'ink'); // reuse moves back to front, no duplicate
+  assert.deepStrictEqual(
+    L.themesInCategory(L.THEMES, mru, 'recent').map(t => t.id), ['ink', 'watch']);
+  assert.strictEqual(L.categoryCounts(L.THEMES, mru).recent, 2);
+  // stale ids dropped from Recent and its count
+  assert.deepStrictEqual(
+    L.themesInCategory(L.THEMES, ['gone', 'ink', 'ink'], 'recent').map(t => t.id), ['ink']);
+  // category memory round-trip shape (sessionStorage string)
+  assert.strictEqual(L.normalizeCategory(JSON.parse(JSON.stringify('nature'))), 'nature');
+});

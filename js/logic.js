@@ -9,58 +9,58 @@
   var MAX_MS = 99 * 3600 * 1000 + 59 * 60 * 1000 + 59 * 1000;
 
   // 48 styles. layout: ring | bar | plain | flip | blocks | dial | device
-  // 48 styles. layout: ring | bar | plain | flip | blocks | dial | device
+  // cat: instruments | minimal | retro | nature | art (exactly one each)
   // Default order: the 12 timer objects first, then the 36 art styles.
   var THEMES = [
     // Timer objects — mechanism driven by remaining time (js/devices.js)
-    { id: 'watch',    name: 'Watch',     layout: 'device' },
-    { id: 'hourglass',name: 'Hourglass', layout: 'device' },
-    { id: 'drip',     name: 'Drip',      layout: 'device' },
-    { id: 'pendulum', name: 'Pendulum',  layout: 'device' },
-    { id: 'sundial',  name: 'Sundial',   layout: 'device' },
-    { id: 'candle',   name: 'Candle',    layout: 'device' },
-    { id: 'incense',  name: 'Incense',   layout: 'device' },
-    { id: 'metronome',name: 'Metronome', layout: 'device' },
-    { id: 'orrery',   name: 'Orrery',    layout: 'device' },
-    { id: 'pocket',   name: 'Pocket',    layout: 'device' },
-    { id: 'tower',    name: 'Tower',     layout: 'device' },
-    { id: 'wheel',    name: 'Wheel',     layout: 'device' },
-    { id: 'swiss',    name: 'Swiss',    layout: 'bar'   },
-    { id: 'bauhaus',  name: 'Bauhaus',  layout: 'bar'   },
-    { id: 'deco',     name: 'Deco',     layout: 'dial'  },
-    { id: 'mono',     name: 'Mono',     layout: 'plain' },
-    { id: 'paper',    name: 'Paper',    layout: 'plain' },
-    { id: 'news',     name: 'News',     layout: 'bar'   },
-    { id: 'blueprint',name: 'Blueprint',layout: 'ring'  },
-    { id: 'lcd',      name: 'LCD',      layout: 'plain' },
-    { id: 'crt',      name: 'CRT',      layout: 'plain' },
-    { id: 'terminal', name: 'Terminal', layout: 'plain' },
-    { id: 'neon',     name: 'Neon',     layout: 'ring'  },
-    { id: 'cyber',    name: 'Cyber',    layout: 'bar'   },
-    { id: 'vapor',    name: 'Vapor',    layout: 'plain' },
-    { id: 'pixel',    name: 'Pixel',    layout: 'blocks'},
-    { id: 'flip',     name: 'Flip',     layout: 'flip'  },
-    { id: 'glass',    name: 'Glass',    layout: 'ring'  },
-    { id: 'soft',     name: 'Soft',     layout: 'ring'  },
-    { id: 'clay',     name: 'Clay',     layout: 'bar'   },
-    { id: 'ink',      name: 'Ink',      layout: 'plain' },
-    { id: 'sakura',   name: 'Sakura',   layout: 'ring'  },
-    { id: 'zen',      name: 'Zen',      layout: 'dial'  },
-    { id: 'ocean',    name: 'Ocean',    layout: 'ring'  },
-    { id: 'deep',     name: 'Deep',     layout: 'ring'  },
-    { id: 'lava',     name: 'Lava',     layout: 'bar'   },
-    { id: 'forest',   name: 'Forest',   layout: 'ring'  },
-    { id: 'desert',   name: 'Desert',   layout: 'plain' },
-    { id: 'aurora',   name: 'Aurora',   layout: 'ring'  },
-    { id: 'space',    name: 'Space',    layout: 'dial'  },
-    { id: 'sunset',   name: 'Sunset',   layout: 'plain' },
-    { id: 'candy',    name: 'Candy',    layout: 'bar'   },
-    { id: 'memphis',  name: 'Memphis',  layout: 'bar'   },
-    { id: 'royal',    name: 'Royal',    layout: 'ring'  },
-    { id: 'mint',     name: 'Mint',     layout: 'ring'  },
-    { id: 'amber',    name: 'Amber',    layout: 'plain' },
-    { id: 'ice',      name: 'Ice',      layout: 'ring'  },
-    { id: 'rose',     name: 'Rose',      layout: 'ring'  },
+    { id: 'watch',    name: 'Watch',     layout: 'device', cat: 'instruments' },
+    { id: 'hourglass',name: 'Hourglass', layout: 'device', cat: 'instruments' },
+    { id: 'drip',     name: 'Drip',      layout: 'device', cat: 'instruments' },
+    { id: 'pendulum', name: 'Pendulum',  layout: 'device', cat: 'instruments' },
+    { id: 'sundial',  name: 'Sundial',   layout: 'device', cat: 'instruments' },
+    { id: 'candle',   name: 'Candle',    layout: 'device', cat: 'instruments' },
+    { id: 'incense',  name: 'Incense',   layout: 'device', cat: 'instruments' },
+    { id: 'metronome',name: 'Metronome', layout: 'device', cat: 'instruments' },
+    { id: 'orrery',   name: 'Orrery',    layout: 'device', cat: 'instruments' },
+    { id: 'pocket',   name: 'Pocket',    layout: 'device', cat: 'instruments' },
+    { id: 'tower',    name: 'Tower',     layout: 'device', cat: 'instruments' },
+    { id: 'wheel',    name: 'Wheel',     layout: 'device', cat: 'instruments' },
+    { id: 'swiss',    name: 'Swiss',    layout: 'bar', cat: 'minimal' },
+    { id: 'bauhaus',  name: 'Bauhaus',  layout: 'bar', cat: 'art' },
+    { id: 'deco',     name: 'Deco',     layout: 'dial', cat: 'retro' },
+    { id: 'mono',     name: 'Mono',     layout: 'plain', cat: 'minimal' },
+    { id: 'paper',    name: 'Paper',    layout: 'plain', cat: 'minimal' },
+    { id: 'news',     name: 'News',     layout: 'bar', cat: 'retro' },
+    { id: 'blueprint',name: 'Blueprint',layout: 'ring', cat: 'retro' },
+    { id: 'lcd',      name: 'LCD',      layout: 'plain', cat: 'retro' },
+    { id: 'crt',      name: 'CRT',      layout: 'plain', cat: 'retro' },
+    { id: 'terminal', name: 'Terminal', layout: 'plain', cat: 'retro' },
+    { id: 'neon',     name: 'Neon',     layout: 'ring', cat: 'art' },
+    { id: 'cyber',    name: 'Cyber',    layout: 'bar', cat: 'art' },
+    { id: 'vapor',    name: 'Vapor',    layout: 'plain', cat: 'retro' },
+    { id: 'pixel',    name: 'Pixel',    layout: 'blocks', cat: 'retro' },
+    { id: 'flip',     name: 'Flip',     layout: 'flip', cat: 'retro' },
+    { id: 'glass',    name: 'Glass',    layout: 'ring', cat: 'minimal' },
+    { id: 'soft',     name: 'Soft',     layout: 'ring', cat: 'minimal' },
+    { id: 'clay',     name: 'Clay',     layout: 'bar', cat: 'art' },
+    { id: 'ink',      name: 'Ink',      layout: 'plain', cat: 'art' },
+    { id: 'sakura',   name: 'Sakura',   layout: 'ring', cat: 'nature' },
+    { id: 'zen',      name: 'Zen',      layout: 'dial', cat: 'nature' },
+    { id: 'ocean',    name: 'Ocean',    layout: 'ring', cat: 'nature' },
+    { id: 'deep',     name: 'Deep',     layout: 'ring', cat: 'nature' },
+    { id: 'lava',     name: 'Lava',     layout: 'bar', cat: 'nature' },
+    { id: 'forest',   name: 'Forest',   layout: 'ring', cat: 'nature' },
+    { id: 'desert',   name: 'Desert',   layout: 'plain', cat: 'nature' },
+    { id: 'aurora',   name: 'Aurora',   layout: 'ring', cat: 'nature' },
+    { id: 'space',    name: 'Space',    layout: 'dial', cat: 'nature' },
+    { id: 'sunset',   name: 'Sunset',   layout: 'plain', cat: 'nature' },
+    { id: 'candy',    name: 'Candy',    layout: 'bar', cat: 'art' },
+    { id: 'memphis',  name: 'Memphis',  layout: 'bar', cat: 'retro' },
+    { id: 'royal',    name: 'Royal',    layout: 'ring', cat: 'art' },
+    { id: 'mint',     name: 'Mint',     layout: 'ring', cat: 'minimal' },
+    { id: 'amber',    name: 'Amber',    layout: 'plain', cat: 'art' },
+    { id: 'ice',      name: 'Ice',      layout: 'ring', cat: 'minimal' },
+    { id: 'rose',     name: 'Rose',      layout: 'ring', cat: 'art' },
   ];
 
   // 36 alarm sounds, self-hosted in sounds/. Credits in CREDITS.md.
@@ -217,11 +217,60 @@
     return out;
   }
 
+  // Style categories for the picker. Every theme belongs to exactly one
+  // real category (its `cat`); 'all' and 'recent' are views over the same
+  // 48. Order here is the order of the category bar.
+  var CATEGORIES = [
+    { id: 'all',         name: 'All' },
+    { id: 'recent',      name: 'Recent' },
+    { id: 'instruments', name: 'Instruments' },
+    { id: 'minimal',     name: 'Minimal' },
+    { id: 'retro',       name: 'Retro' },
+    { id: 'nature',      name: 'Nature' },
+    { id: 'art',         name: 'Art' }
+  ];
+
+  function normalizeCategory(catId) {
+    for (var i = 0; i < CATEGORIES.length; i++)
+      if (CATEGORIES[i].id === catId) return catId;
+    return 'all';
+  }
+
+  // Themes visible in a category, MRU-first then default order.
+  // 'recent' is only what this session has used, most recent first.
+  function themesInCategory(themes, mruIds, catId) {
+    catId = normalizeCategory(catId);
+    if (catId === 'recent') {
+      var byId = {}, seen = {}, out = [];
+      themes.forEach(function (t) { byId[t.id] = t; });
+      (mruIds || []).forEach(function (id) {
+        if (byId[id] && !seen[id]) { seen[id] = true; out.push(byId[id]); }
+      });
+      return out;
+    }
+    var ordered = orderThemes(themes, mruIds);
+    if (catId === 'all') return ordered;
+    return ordered.filter(function (t) { return t.cat === catId; });
+  }
+
+  // { all: 48, recent: n, instruments: 12, ... } for the category bar.
+  function categoryCounts(themes, mruIds) {
+    var counts = {};
+    CATEGORIES.forEach(function (c) {
+      counts[c.id] = themesInCategory(themes, mruIds, c.id).length;
+    });
+    return counts;
+  }
+
   return {
     PRESETS_MIN: PRESETS_MIN,
     handAngles: handAngles,
     orderThemes: orderThemes,
     touchMru: touchMru,
+    CATEGORIES: CATEGORIES,
+    normalizeCategory: normalizeCategory,
+    themesInCategory: themesInCategory,
+    categoryCounts: categoryCounts,
     MAX_MS: MAX_MS,
     THEMES: THEMES,
     SOUNDS: SOUNDS,

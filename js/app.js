@@ -22,6 +22,7 @@
   };
   var mru = [];
   try { mru = JSON.parse(session.get('mru') || '[]'); if (!Array.isArray(mru)) mru = []; } catch (e) { mru = []; }
+  var styleCat = L.normalizeCategory(session.get('cat'));
   var reducedMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // First visit (nothing stored): open on Watch, the lead timer object.
@@ -320,9 +321,31 @@
     volWrap.hidden = mode !== 'sound';
     drawerBody.innerHTML = '';
     if (mode === 'style') {
+      // Category bar (sticky) + filtered grid. MRU order applies inside
+      // every category; the chosen category is kept in sessionStorage.
+      var catBar = document.createElement('div');
+      catBar.className = 'catbar';
+      catBar.setAttribute('role', 'group');
+      catBar.setAttribute('aria-label', 'Style');
       var grid = document.createElement('div');
       grid.className = 'stylegrid';
-      L.orderThemes(L.THEMES, mru).forEach(function (t) {
+      var empty = document.createElement('div');
+      empty.className = 'catempty';
+      empty.textContent = 'None';
+      empty.hidden = true;
+      var chipBtns = {};
+
+      function updateChips() {
+        var counts = L.categoryCounts(L.THEMES, mru);
+        L.CATEGORIES.forEach(function (c) {
+          var btn = chipBtns[c.id];
+          btn.querySelector('.cnt').textContent = counts[c.id];
+          btn.classList.toggle('sel', c.id === styleCat);
+          btn.setAttribute('aria-pressed', c.id === styleCat ? 'true' : 'false');
+        });
+      }
+
+      function buildTile(t) {
         var tile = document.createElement('button');
         tile.type = 'button';
         tile.className = 'tile' + (t.id === theme.id ? ' sel' : '');
@@ -340,10 +363,11 @@
           applyTheme(t);
           grid.querySelectorAll('.tile').forEach(function (el) { el.classList.remove('sel'); });
           tile.classList.add('sel');
-          // MRU: used style runs to the front (sessionStorage), FLIP-animated,
-          // drawer scroll position preserved.
+          // MRU: used style runs to the front of the current view
+          // (sessionStorage), FLIP-animated, scroll position preserved.
           mru = L.touchMru(mru, t.id);
           session.set('mru', JSON.stringify(mru));
+          updateChips(); // Recent count may have grown
           if (grid.firstChild !== tile) {
             var tiles = Array.prototype.slice.call(grid.children);
             var before = tiles.map(function (el) { return el.getBoundingClientRect(); });
@@ -362,9 +386,66 @@
             });
           }
         });
-        grid.appendChild(tile);
+        return tile;
+      }
+
+      function renderGrid() {
+        var list = L.themesInCategory(L.THEMES, mru, styleCat);
+        grid.innerHTML = '';
+        list.forEach(function (t) { grid.appendChild(buildTile(t)); });
+        empty.hidden = list.length > 0;
+        grid.hidden = list.length === 0;
+        if (!reducedMotion) {
+          grid.classList.remove('catin');
+          void grid.offsetWidth;
+          grid.classList.add('catin');
+        }
+      }
+
+      function selectCat(catId, focusChip) {
+        styleCat = L.normalizeCategory(catId);
+        session.set('cat', styleCat);
+        updateChips();
+        renderGrid();
+        drawerBody.scrollTop = 0;
+        var chip = chipBtns[styleCat];
+        if (focusChip) chip.focus();
+        chip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+
+      L.CATEGORIES.forEach(function (c) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'catbtn';
+        btn.dataset.cat = c.id;
+        btn.innerHTML = c.name + '<span class="cnt"></span>';
+        btn.addEventListener('click', function () { selectCat(c.id, false); });
+        chipBtns[c.id] = btn;
+        catBar.appendChild(btn);
       });
+      catBar.addEventListener('keydown', function (e) {
+        var ids = L.CATEGORIES.map(function (c) { return c.id; });
+        var i = ids.indexOf(styleCat);
+        var j = null;
+        if (e.key === 'ArrowRight') j = Math.min(ids.length - 1, i + 1);
+        else if (e.key === 'ArrowLeft') j = Math.max(0, i - 1);
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = ids.length - 1;
+        if (j === null) return;
+        e.preventDefault();
+        selectCat(ids[j], true);
+      });
+
+      drawerBody.appendChild(catBar);
       drawerBody.appendChild(grid);
+      drawerBody.appendChild(empty);
+      updateChips();
+      renderGrid();
+      // Bring the remembered category chip into view once visible.
+      requestAnimationFrame(function () {
+        if (chipBtns[styleCat])
+          chipBtns[styleCat].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
     } else {
       var list = document.createElement('div');
       list.className = 'soundlist';

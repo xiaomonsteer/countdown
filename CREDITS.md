@@ -45,3 +45,8 @@ few seconds, loudness-normalized and converted to MP3. Original files and licens
 Styles and code: original work for this project. UI ideas were inspired by public
 timer designs (CodePen flip clocks / circular timers, minimal timer apps); no code or
 assets were copied.
+
+## License note
+
+The MIT License in `LICENSE` covers this repository's own code and content.
+Third-party sounds listed above keep their original licenses.

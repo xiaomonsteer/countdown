@@ -1,6 +1,6 @@
 # Timer
 
-Countdown timer. 48 styles, 36 sounds, fullscreen.
+Countdown timer. 48 styles in 5 categories, 36 sounds, fullscreen.
 
 Live: https://xiaomonsteer.github.io/countdown/
 
